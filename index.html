@@ -450,7 +450,7 @@ body{padding-bottom:64px}
 #s2grid .pimg img{object-fit:contain}
 #md .ti img.s2i{object-fit:contain}
 #md .ti video.s2v{width:100%;height:100%;object-fit:contain;background:#000;display:block}
-.sz button:disabled{opacity:.32;cursor:default;text-decoration:line-through}
+.sz button:disabled{opacity:.32;cursor:default;text-decoration:line-through}#s2szs button:disabled{opacity:.5;cursor:not-allowed;pointer-events:none;color:var(--mut);text-decoration:line-through;text-decoration-thickness:1.5px;border-style:dashed;position:relative}#s2szs button:disabled::after{content:"\2715";position:absolute;top:-5px;right:-4px;font-size:9px;font-weight:700;line-height:1;color:var(--mut);text-decoration:none}
 #s2sec .csh span{text-transform:uppercase}
 .dsc{margin:8px 0;color:var(--mut);font-size:14px;line-height:1.55}
 :root{--st1:#facc15;--st2:#34d399;--st3:#60a5fa}
@@ -867,7 +867,7 @@ m.querySelectorAll("#s2cols [data-c]").forEach(b=>b.classList.toggle("on",+b.dat
 if(si>=0&&!c.sizes.includes(si))si=-1;
 m.querySelectorAll("#s2szs [data-s]").forEach(b=>{const s=+b.dataset.s;const ok=c.sizes.includes(s);b.disabled=!ok;b.classList.toggle("on",si==s&&ok)});
 const num=/^\d+$/.test(c.en);const colEn=num?"colour "+c.en:c.en,colAr=num?"لون "+c.ar:c.ar;
-const sizeTxt=si>=0?(document.documentElement.lang=="ar"?" مقاس "+si:" size "+si):"";
+const sizeTxt=(si>=0&&c.sizes.includes(si))?(document.documentElement.lang=="ar"?" مقاس "+si:" size "+si):"";
 const msg=document.documentElement.lang=="ar"?("أريد طلب "+p.n+" "+colAr+sizeTxt):("I'd like to order "+p.n+" "+colEn+sizeTxt);
 m.querySelector("#s2wa").onclick=()=>window.open("https://wa.me/201550046734?text="+encodeURIComponent(msg),"_blank")};
 const thp=m.querySelector("#thp");
